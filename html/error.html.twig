@@ -8,9 +8,9 @@
         <div style="font-size: 4rem; font-weight: 800; color: var(--primary); line-height: 1; margin-bottom: 1rem;">
             {{ exception.getCode|default('404') }}
         </div>
-        <h2 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--text-main);">
+        <h1 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--text-main);">
             {{ 'Oops! Something went wrong'|trans }}
-        </h2>
+        </h1>
         <p class="text-muted mb-4" style="max-width: 500px; margin-left: auto; margin-right: auto;">
             {{ exception.getMessage|default('The requested page could not be found or an unexpected error occurred.'|trans) }}
         </p>

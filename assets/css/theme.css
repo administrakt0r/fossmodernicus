@@ -2200,3 +2200,81 @@ a:hover {
   }
 }
 
+
+/* Status pills used on the dashboard */
+.theme-badge { white-space: nowrap; }
+.theme-badge-info { background-color: var(--color-info-bg); color: var(--color-info); }
+.theme-badge-secondary { background-color: var(--bg-subtle); color: var(--text-muted); }
+
+/* Tabs rendered inside card headers by core module templates */
+.card-header:has(> .card-header-tabs) { flex-wrap: wrap; gap: 0.75rem; }
+.card-header-tabs { background: transparent; flex: 1 1 100%; }
+
+/* CKEditor follows the active theme */
+[data-theme="dark"] .ck.ck-editor,
+[data-theme="dark"] .ck.ck-balloon-panel {
+  --ck-color-base-background: var(--bg-surface);
+  --ck-color-base-foreground: var(--bg-subtle);
+  --ck-color-base-border: var(--border-strong);
+  --ck-color-text: var(--text-main);
+  --ck-color-toolbar-background: var(--bg-subtle);
+  --ck-color-toolbar-border: var(--border-strong);
+  --ck-color-button-default-hover-background: var(--bg-surface-elevated);
+  --ck-color-button-default-active-background: var(--bg-surface-elevated);
+  --ck-color-button-on-background: var(--bg-surface-elevated);
+  --ck-color-button-on-hover-background: var(--bg-surface-elevated);
+  --ck-color-button-on-color: var(--primary);
+  --ck-color-dropdown-panel-background: var(--bg-surface);
+  --ck-color-panel-background: var(--bg-surface);
+  --ck-color-panel-border: var(--border-strong);
+  --ck-color-list-background: var(--bg-surface);
+  --ck-color-list-button-hover-background: var(--bg-surface-elevated);
+  --ck-color-input-background: var(--bg-subtle);
+  --ck-color-input-text: var(--text-main);
+  --ck-color-engine-placeholder-text: var(--text-subtle);
+}
+
+/* Keep dashboard table actions fully visible on narrow phones */
+.theme-table .theme-btn { white-space: nowrap; }
+@media (max-width: 576px) {
+  .theme-table th,
+  .theme-table td { padding-left: 0.375rem; padding-right: 0.375rem; }
+  .theme-table td { overflow-wrap: anywhere; }
+  .theme-table th:first-child,
+  .theme-table td:first-child { padding-left: 0.75rem; }
+  .theme-table th { letter-spacing: 0; font-size: 0.6875rem; }
+  .theme-table .theme-btn-sm { padding-left: 0.5rem; padding-right: 0.5rem; }
+}
+
+/* Native FOSSBilling page templates */
+.theme-page-container .alert:has(> h2) { display: block; }
+.theme-page-container .alert > h2 { font-size: 1.35rem; margin-bottom: 0.35rem; }
+.theme-page-container .card-header h5,
+.theme-page-container .card-header h6,
+.page-login .card h5 { font-size: 1rem; }
+.accordion-button .badge.bg-info,
+.accordion-button .badge.text-bg-info { background-color: var(--color-info-bg) !important; color: var(--color-info) !important; }
+
+/* Native card headers: title on the left, actions on the right */
+.card-header > .d-flex.justify-content-between { flex: 1 1 auto; gap: 0.75rem; }
+
+/* Solid buttons keep readable text in both modes */
+.btn-success { background-color: #15803d !important; border-color: #15803d !important; }
+.btn-danger { background-color: #b91c1c !important; border-color: #b91c1c !important; }
+.btn-info { background-color: #0369a1 !important; border-color: #0369a1 !important; }
+.btn-success, .btn-danger, .btn-info,
+.btn-success:hover, .btn-danger:hover, .btn-info:hover { color: #ffffff !important; }
+.btn-success:hover, .btn-danger:hover, .btn-info:hover { filter: brightness(1.12); }
+
+/* Readable links and badges on native pages (WCAG AA) */
+.badge.text-bg-success { background-color: #15803d !important; color: #ffffff !important; }
+.badge.text-bg-danger { background-color: #b91c1c !important; color: #ffffff !important; }
+.btn-link { color: var(--primary); }
+.btn-link:hover { color: var(--primary-hover); }
+.alert .alert-link { color: var(--primary); }
+.btn-outline-info { color: var(--color-info) !important; border-color: var(--color-info) !important; }
+.btn-outline-info:hover { background-color: #0369a1 !important; color: #ffffff !important; }
+[data-theme="dark"] .theme-sidebar .text-danger,
+[data-theme="dark"] .theme-sidebar .text-danger span,
+[data-theme="dark"] .theme-header .text-danger,
+[data-theme="dark"] .theme-header .text-danger span { color: #f87171 !important; }

@@ -2,15 +2,15 @@
   "id": "fossmodernicus",
   "type": "theme",
   "name": "FossModernicus",
-  "version": "1.0.3",
-  "description": "A clean, modern, and professional client portal theme for FOSSBilling, inspired by WHMCS and enterprise billing systems.",
+  "version": "1.1.0",
+  "description": "A clean, modern client area theme for FOSSBilling with dark mode. Uses native FOSSBilling pages, so it stays up to date with every release.",
   "homepage_url": "https://github.com/administrakt0r/fossmodernicus",
   "icon": "screenshot.jpg",
   "author": "administraktor.com",
   "author_url": "https://administraktor.com",
   "license": "Apache-2.0",
   "requires": {
-    "fossbilling": ">=0.6.0"
+    "fossbilling": ">=0.8.0"
   },
   "markdown_attributes": {
     "\\League\\CommonMark\\Extension\\Table\\Table": {

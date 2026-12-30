@@ -9,7 +9,7 @@
             <nav class="theme-breadcrumbs d-none d-md-flex" aria-label="breadcrumb">
                 <a href="{{ '/'|url }}">{{ 'Home'|trans }}</a>
                 <span>/</span>
-                <span>{% block breadcrumb_item %}{{ 'Dashboard'|trans }}{% endblock %}</span>
+                <span>{{ breadcrumb_label|default('Dashboard'|trans) }}</span>
             </nav>
         {% endif %}
     </div>

@@ -1,5 +1,31 @@
+{% set company = company|default(guest.system_company) %}
+{# Options and variables the native FOSSBilling pages read, mapped from this theme's settings. #}
+{% set public_logo_url = settings.custom_logo_url|default(company.logo_url|default('img/logo.svg'|asset_url)) %}
+{% set public_dark_logo_url = settings.custom_logo_dark_url|default(company.logo_url_dark|default('img/logo-dark.svg'|asset_url)) %}
+{% if client %}
+    {% set showcase_title = settings.welcome_title|default('') %}
+    {% set showcase_body = settings.welcome_subtitle|default('') %}
+{% else %}
+    {% set showcase_title = settings.front_hero_title|default('') %}
+    {% set showcase_body = settings.front_hero_subtitle|default('') %}
+{% endif %}
+{% set settings = {
+    'showcase_button_title': '',
+    'showcase_button_url': '',
+    'prompt_subscription': '1',
+    'checkout_tos': '0',
+    'signup_tos': '0'
+}|merge(settings)|merge({
+    'show_signup_link': settings.show_register_link|default('1') != '0',
+    'show_password_reset_link': true,
+    'login_page_show_logo': true,
+    'login_page_logo_url': '/'|url,
+    'hide_dashboard_breadcrumb': true,
+    'showcase_enabled': (showcase_title or showcase_body),
+    'showcase_text': (showcase_title ? '## ' ~ showcase_title ~ "\n\n" : '') ~ showcase_body
+}) %}
 <!DOCTYPE html>
-<html lang="{{ active_locale|default('en') }}" data-palette="{{ settings.color_scheme|default('corporate') }}" data-theme="{{ settings.default_theme_mode|default('light') }}">
+<html lang="{{ active_locale|default('en') }}" data-palette="{{ settings.color_scheme|default('corporate') }}" data-theme="{{ settings.default_theme_mode|default('light') }}" data-bs-theme="{{ settings.default_theme_mode|default('light') == 'dark' ? 'dark' : 'light' }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -15,8 +41,10 @@
         (function() {
             try {
                 var stored = localStorage.getItem('fossmodernicus_theme_mode') || localStorage.getItem('fossmodernicus_theme');
-                var m = stored || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+                var fallback = document.documentElement.getAttribute('data-theme');
+                var m = stored || (fallback !== 'auto' ? fallback : null) || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
                 document.documentElement.setAttribute('data-theme', m);
+                document.documentElement.setAttribute('data-bs-theme', m);
             } catch(e) {}
         })();
     </script>
@@ -51,10 +79,10 @@
 
     {{ render_widgets('client.theme.head.start') }}
 
-    <link rel="stylesheet" href="{{ 'css/tabler.min.css'|asset_url }}?v=1.0.3">
-    <link rel="stylesheet" href="{{ 'css/theme.css'|asset_url }}?v=1.0.3">
+    <link rel="stylesheet" href="{{ 'css/tabler.min.css'|asset_url }}?v=1.1.0">
+    <link rel="stylesheet" href="{{ 'css/theme.css'|asset_url }}?v=1.1.0">
 
-    <script src="{{ 'js/tabler.min.js'|asset_url }}?v=1.0.3" defer></script>
+    <script src="{{ 'js/tabler.min.js'|asset_url }}?v=1.1.0" defer></script>
     {{ 'js/fossbilling.js'|public_asset_url|script_tag }}
     {{ 'js/api.js'|public_asset_url|script_tag }}
 
@@ -71,11 +99,13 @@
 <body class="{% block body_class %}{% endblock %}">
 <a href="#main-content" class="visually-hidden-focusable btn btn-primary position-absolute top-0 start-0 m-2" style="z-index: 9999;">{{ 'Skip to main content'|trans }}</a>
 {{ render_widgets('client.theme.body.start') }}
+<div class="d-none" aria-hidden="true">{{ svg_sprite() }}</div>
 
 <div class="theme-app">
     {% include 'partials/sidebar.html.twig' %}
 
     <div class="theme-main-wrapper">
+        {% set breadcrumb_label %}{% if block('breadcrumb_item') is defined %}{{ block('breadcrumb_item') }}{% else %}{{ block('meta_title') }}{% endif %}{% endset %}
         {% include 'partials/header.html.twig' %}
 
         <main class="theme-page-container" id="main-content">
@@ -99,7 +129,7 @@
     <div class="spinner-border" style="color: var(--primary);"></div>
 </div>
 
-<script src="{{ 'js/theme.js'|asset_url }}?v=1.0.3"></script>
+<script src="{{ 'js/theme.js'|asset_url }}?v=1.1.0"></script>
 
 {% if settings.custom_css|default('') %}
     <style>{{ settings.custom_css|raw }}</style>

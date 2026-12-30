@@ -57,10 +57,12 @@
       '<div class="d-flex p-2 align-items-center">' +
         iconSvg +
         '<div class="toast-body fw-medium py-1 px-1 flex-grow-1">' +
-          message +
         '</div>' +
         '<button type="button" class="btn-close btn-close-white ms-2 me-1" data-bs-dismiss="toast" aria-label="Close"></button>' +
       '</div>';
+
+    // Messages can contain user or API supplied text, never render them as HTML
+    toastEl.querySelector('.toast-body').textContent = message;
 
     const closeBtn = toastEl.querySelector('.btn-close');
     if (closeBtn) {
@@ -126,17 +128,26 @@
   const THEME_KEY = 'fossmodernicus_theme_mode';
 
   function getPreferredTheme() {
-    const stored = localStorage.getItem(THEME_KEY) || localStorage.getItem('fossmodernicus_theme');
+    let stored = null;
+    try {
+      stored = localStorage.getItem(THEME_KEY) || localStorage.getItem('fossmodernicus_theme');
+    } catch (e) {}
     if (stored) return stored;
     const current = document.documentElement.getAttribute('data-theme');
-    if (current) return current;
+    if (current && current !== 'auto') return current;
     return (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
   }
 
-  function setTheme(mode) {
+  function setTheme(mode, persist) {
     document.documentElement.setAttribute('data-theme', mode);
-    localStorage.setItem(THEME_KEY, mode);
-    localStorage.setItem('fossmodernicus_theme', mode);
+    document.documentElement.setAttribute('data-bs-theme', mode);
+    // Only remember an explicit choice, so the admin default keeps applying otherwise
+    if (persist) {
+      try {
+        localStorage.setItem(THEME_KEY, mode);
+        localStorage.setItem('fossmodernicus_theme', mode);
+      } catch (e) {}
+    }
     const icon = document.querySelector('.theme-toggle-icon');
     if (icon) {
       icon.innerHTML = mode === 'dark' 
@@ -150,6 +161,11 @@
   setTheme(initialTheme);
 
   document.addEventListener('DOMContentLoaded', function () {
+    // Tabler 1.x only exposes Bootstrap as a namespace; page scripts expect the global
+    if (typeof window.bootstrap === 'undefined' && window.tabler) {
+      window.bootstrap = window.tabler.bootstrap || window.tabler;
+    }
+
     // 2. Initialize FOSSBilling API Form and Link Listeners
     const api = typeof API !== 'undefined' ? API : (window.FOSSBilling ? window.FOSSBilling.api : null);
     if (api) {
@@ -169,7 +185,7 @@
       toggleBtn.addEventListener('click', function () {
         const cur = document.documentElement.getAttribute('data-theme') || 'light';
         const next = cur === 'dark' ? 'light' : 'dark';
-        setTheme(next);
+        setTheme(next, true);
       });
     }
 
@@ -225,6 +241,39 @@
           alert.remove();
         }, 400);
       }, 6000);
+    });
+
+    // Open the tab referenced in the URL hash (e.g. paginated paid invoices)
+    if (/^#[\w-]+$/.test(window.location.hash)) {
+      const hashTab = document.querySelector('[data-bs-toggle][data-bs-target="' + window.location.hash + '"][role="tab"]');
+      if (hashTab) hashTab.click();
+    }
+
+    // Native phone fields keep the country code in a hidden input; make it editable
+    document.querySelectorAll('.js-phone-input').forEach(function (phone) {
+      const code = phone.parentElement.querySelector('input[type="hidden"][name*="phone_cc"]');
+      if (!code) return;
+      const row = document.createElement('div');
+      row.className = 'd-flex gap-2';
+      phone.before(row);
+      code.type = 'text';
+      code.inputMode = 'numeric';
+      code.className = phone.className.replace('js-phone-input', '');
+      code.style.maxWidth = '90px';
+      code.placeholder = '+';
+      code.required = phone.required;
+      code.setAttribute('aria-label', 'Country code');
+      code.addEventListener('change', function () { code.value = code.value.replace(/\D/g, ''); });
+      row.append(code, phone);
+    });
+
+    // Name native form fields that have no associated label
+    document.querySelectorAll('main input:not([type=hidden]), main select, main textarea').forEach(function (field) {
+      if ((field.labels && field.labels.length) || field.hasAttribute('aria-label') || field.hasAttribute('aria-labelledby')) return;
+      const group = field.closest('.control-group, .mb-3, .form-group');
+      const label = group && group.querySelector('label');
+      const name = (label && label.textContent.trim().replace(/:$/, '')) || field.title || field.name;
+      if (name) field.setAttribute('aria-label', name);
     });
 
     // 7. Initialize Bootstrap / Tabler tooltips
