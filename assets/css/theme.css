@@ -2254,3 +2254,27 @@ a:hover {
 .page-login .card h5 { font-size: 1rem; }
 .accordion-button .badge.bg-info,
 .accordion-button .badge.text-bg-info { background-color: var(--color-info-bg) !important; color: var(--color-info) !important; }
+
+/* Native card headers: title on the left, actions on the right */
+.card-header > .d-flex.justify-content-between { flex: 1 1 auto; gap: 0.75rem; }
+
+/* Solid buttons keep readable text in both modes */
+.btn-success { background-color: #15803d !important; border-color: #15803d !important; }
+.btn-danger { background-color: #b91c1c !important; border-color: #b91c1c !important; }
+.btn-info { background-color: #0369a1 !important; border-color: #0369a1 !important; }
+.btn-success, .btn-danger, .btn-info,
+.btn-success:hover, .btn-danger:hover, .btn-info:hover { color: #ffffff !important; }
+.btn-success:hover, .btn-danger:hover, .btn-info:hover { filter: brightness(1.12); }
+
+/* Readable links and badges on native pages (WCAG AA) */
+.badge.text-bg-success { background-color: #15803d !important; color: #ffffff !important; }
+.badge.text-bg-danger { background-color: #b91c1c !important; color: #ffffff !important; }
+.btn-link { color: var(--primary); }
+.btn-link:hover { color: var(--primary-hover); }
+.alert .alert-link { color: var(--primary); }
+.btn-outline-info { color: var(--color-info) !important; border-color: var(--color-info) !important; }
+.btn-outline-info:hover { background-color: #0369a1 !important; color: #ffffff !important; }
+[data-theme="dark"] .theme-sidebar .text-danger,
+[data-theme="dark"] .theme-sidebar .text-danger span,
+[data-theme="dark"] .theme-header .text-danger,
+[data-theme="dark"] .theme-header .text-danger span { color: #f87171 !important; }

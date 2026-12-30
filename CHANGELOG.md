@@ -2,23 +2,27 @@
 
 ## 1.1.0
 
-- **Native Pages**: All client pages now use the templates shipped with FOSSBilling, so they update together with FOSSBilling. The theme only provides the layout, navigation, styling and scripts.
-- **Settings**: Welcome and frontpage texts appear in the native dashboard banner. Options for the removed custom page sections (feature boxes, product showcase, metric cards) are gone.
+The theme now uses FOSSBilling's own pages instead of its own copies, so pages stay current when you update FOSSBilling.
 
-## 1.0.4
+**Upgrading from 1.0.x:** delete the theme's old `html` folder before you unzip this version.
 
-- **Fixed Hosting Order Page Crash**: Hosting products that allow an existing domain no longer return a 500 error. The invented `ns1/ns2` nameserver hints were removed.
-- **Fixed Registration**: Sign up and checkout registration now show every field the administrator marked as required, plus custom client fields.
-- **Fixed Order Summary**: The summary price matches the selected billing cycle and includes setup fees.
-- **Fixed Modals**: Payment and ticket modals opened from scripts no longer fail with "bootstrap is not defined".
-- **Fixed Navigation**: Services pagination, knowledge base search, paid invoice tab links and breadcrumbs work as expected.
-- **Security**: Toast notifications render messages as text instead of HTML.
-- **Theme Mode**: The administrator's default light/dark mode is respected until a visitor picks one.
-- **Polish**: Dark mode editor and domain tabs, icons in core module pages, ticket status pills, mobile dashboard alignment, form labels and the company name in titles and footer.
-- **Faster Client Pages**: Sidebar badges read the list total instead of loading every unpaid invoice on each page.
-- **Accessible Forms**: Added wallet and hosting management templates with labelled fields.
-- **Mobile Tables**: Action buttons stay visible on narrow phones.
-- **Twig 4 Readiness**: Macro calls use parentheses.
+### Changed
+- All client pages come from FOSSBilling. The theme handles the layout, colors, dark mode and menus.
+- Your welcome texts now appear in the dashboard banner.
+- The custom order steps, dashboard number cards and front page product and feature sections are gone, along with their settings.
+- FOSSBilling 0.8 or newer is required.
+
+### Fixed
+- Ordering hosting with an existing domain no longer crashes.
+- Signup shows every field you marked as required, including custom fields.
+- Payment and ticket windows open again.
+- Services page 2, help center search and breadcrumbs work.
+- Buttons, badges and the text editor are readable in dark mode.
+- The default light or dark mode you set is respected until a visitor picks one.
+- Notifications no longer run HTML found in messages.
+
+### Faster
+- Pages no longer load every unpaid invoice just to show the count in the menu.
 
 ## 1.0.3
 
