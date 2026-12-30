@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.0.4
+
+- **Fixed Hosting Order Page Crash**: Hosting products that allow an existing domain no longer return a 500 error. The invented `ns1/ns2` nameserver hints were removed.
+- **Fixed Registration**: Sign up and checkout registration now show every field the administrator marked as required, plus custom client fields.
+- **Fixed Order Summary**: The summary price matches the selected billing cycle and includes setup fees.
+- **Fixed Modals**: Payment and ticket modals opened from scripts no longer fail with "bootstrap is not defined".
+- **Fixed Navigation**: Services pagination, knowledge base search, paid invoice tab links and breadcrumbs work as expected.
+- **Security**: Toast notifications render messages as text instead of HTML.
+- **Theme Mode**: The administrator's default light/dark mode is respected until a visitor picks one.
+- **Polish**: Dark mode editor and domain tabs, icons in core module pages, ticket status pills, mobile dashboard alignment, form labels and the company name in titles and footer.
+- **Faster Client Pages**: Sidebar badges read the list total instead of loading every unpaid invoice on each page.
+- **Twig 4 Readiness**: Macro calls use parentheses.
+
 ## 1.0.3
 
 - **FOSSBilling 0.8.9 Support**: Verified compatibility with latest version 0.8.9, including session-bound guest CSRF tokens and API error responses.

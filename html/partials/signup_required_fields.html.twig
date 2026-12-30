@@ -1,0 +1,63 @@
+{# Fields the administrator marked as required (or enabled as custom fields) for new clients.
+   Expects: prefix (unique id prefix for the current form). #}
+{% set required_fields = guest.client_required %}
+{% set text_fields = {
+    'company': 'Company Name'|trans,
+    'address_1': 'Address'|trans,
+    'address_2': 'Address Line 2'|trans,
+    'city': 'City'|trans,
+    'state': 'State / Province'|trans,
+    'postcode': 'Postal Code'|trans
+} %}
+{% for name, label in text_fields %}
+    {% if name in required_fields %}
+        <div class="theme-form-group">
+            <label class="theme-form-label" for="{{ prefix }}_{{ name }}">{{ label }} *</label>
+            <input type="text" class="theme-input" id="{{ prefix }}_{{ name }}" name="{{ name }}" value="{{ attribute(request, name)|default('') }}" required>
+        </div>
+    {% endif %}
+{% endfor %}
+{% if 'country' in required_fields %}
+    <div class="theme-form-group">
+        <label class="theme-form-label" for="{{ prefix }}_country">{{ 'Country'|trans }} *</label>
+        <select class="theme-input" id="{{ prefix }}_country" name="country" required>
+            <option value="">{{ '-- Select country --'|trans }}</option>
+            {% for code, label in guest.system_countries %}
+                <option value="{{ code }}"{% if code == request.country|default(guest.system_default_country|default('')) %} selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+        </select>
+    </div>
+{% endif %}
+{% if 'phone' in required_fields %}
+    <div class="theme-form-group">
+        <label class="theme-form-label" for="{{ prefix }}_phone">{{ 'Phone Number'|trans }} *</label>
+        <div class="d-flex gap-2">
+            <input type="text" inputmode="numeric" class="theme-input" style="max-width: 90px;" name="phone_cc" value="{{ request.phone_cc|default('') }}" placeholder="385" aria-label="{{ 'Phone country code'|trans }}" required>
+            <input type="tel" class="theme-input" id="{{ prefix }}_phone" name="phone" value="{{ request.phone|default('') }}" autocomplete="tel-national" required>
+        </div>
+    </div>
+{% endif %}
+{% if 'birthday' in required_fields %}
+    <div class="theme-form-group">
+        <label class="theme-form-label" for="{{ prefix }}_birthday">{{ 'Birthday'|trans }} *</label>
+        <input type="date" class="theme-input" id="{{ prefix }}_birthday" name="birthday" value="{{ request.birthday|default('') }}" required>
+    </div>
+{% endif %}
+{% if 'gender' in required_fields %}
+    <div class="theme-form-group">
+        <label class="theme-form-label" for="{{ prefix }}_gender">{{ 'Gender'|trans }} *</label>
+        <select class="theme-input" id="{{ prefix }}_gender" name="gender" required>
+            {% for value, label in {'male': 'Male'|trans, 'female': 'Female'|trans, 'nonbinary': 'Non-binary'|trans, 'other': 'Other'|trans} %}
+                <option value="{{ value }}"{% if value == request.gender|default('') %} selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+        </select>
+    </div>
+{% endif %}
+{% for name, field in guest.client_custom_fields|default({}) %}
+    {% if field.active|default(false) %}
+        <div class="theme-form-group">
+            <label class="theme-form-label" for="{{ prefix }}_{{ name }}">{{ field.title|default(name|capitalize) }}{% if field.required|default(false) %} *{% endif %}</label>
+            <input type="text" class="theme-input" id="{{ prefix }}_{{ name }}" name="{{ name }}" value="{{ attribute(request, name)|default('') }}"{% if field.required|default(false) %} required{% endif %}>
+        </div>
+    {% endif %}
+{% endfor %}

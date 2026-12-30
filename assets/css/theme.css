@@ -2200,3 +2200,36 @@ a:hover {
   }
 }
 
+
+/* Status pills used on the dashboard */
+.theme-badge { white-space: nowrap; }
+.theme-badge-info { background-color: var(--color-info-bg); color: var(--color-info); }
+.theme-badge-secondary { background-color: var(--bg-subtle); color: var(--text-muted); }
+
+/* Tabs rendered inside card headers by core module templates */
+.card-header:has(> .card-header-tabs) { flex-wrap: wrap; gap: 0.75rem; }
+.card-header-tabs { background: transparent; flex: 1 1 100%; }
+
+/* CKEditor follows the active theme */
+[data-theme="dark"] .ck.ck-editor,
+[data-theme="dark"] .ck.ck-balloon-panel {
+  --ck-color-base-background: var(--bg-surface);
+  --ck-color-base-foreground: var(--bg-subtle);
+  --ck-color-base-border: var(--border-strong);
+  --ck-color-text: var(--text-main);
+  --ck-color-toolbar-background: var(--bg-subtle);
+  --ck-color-toolbar-border: var(--border-strong);
+  --ck-color-button-default-hover-background: var(--bg-surface-elevated);
+  --ck-color-button-default-active-background: var(--bg-surface-elevated);
+  --ck-color-button-on-background: var(--bg-surface-elevated);
+  --ck-color-button-on-hover-background: var(--bg-surface-elevated);
+  --ck-color-button-on-color: var(--primary);
+  --ck-color-dropdown-panel-background: var(--bg-surface);
+  --ck-color-panel-background: var(--bg-surface);
+  --ck-color-panel-border: var(--border-strong);
+  --ck-color-list-background: var(--bg-surface);
+  --ck-color-list-button-hover-background: var(--bg-surface-elevated);
+  --ck-color-input-background: var(--bg-subtle);
+  --ck-color-input-text: var(--text-main);
+  --ck-color-engine-placeholder-text: var(--text-subtle);
+}

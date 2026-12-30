@@ -26,7 +26,7 @@
     </div>
 
     <!-- Categories Grid -->
-    {% set kb_categories = guest.support_kb_category_get_list({ "status": "active" }).list|default([]) %}
+    {% set kb_categories = guest.support_kb_category_get_list({ "status": "active", "q": request.q|default(null) }).list|default([]) %}
     <div class="row g-4 mb-4">
         {% for category in kb_categories %}
             <div class="col-12 col-md-6 col-lg-4 d-flex">

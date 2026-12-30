@@ -57,10 +57,12 @@
       '<div class="d-flex p-2 align-items-center">' +
         iconSvg +
         '<div class="toast-body fw-medium py-1 px-1 flex-grow-1">' +
-          message +
         '</div>' +
         '<button type="button" class="btn-close btn-close-white ms-2 me-1" data-bs-dismiss="toast" aria-label="Close"></button>' +
       '</div>';
+
+    // Messages can contain user or API supplied text, never render them as HTML
+    toastEl.querySelector('.toast-body').textContent = message;
 
     const closeBtn = toastEl.querySelector('.btn-close');
     if (closeBtn) {
@@ -126,17 +128,25 @@
   const THEME_KEY = 'fossmodernicus_theme_mode';
 
   function getPreferredTheme() {
-    const stored = localStorage.getItem(THEME_KEY) || localStorage.getItem('fossmodernicus_theme');
+    let stored = null;
+    try {
+      stored = localStorage.getItem(THEME_KEY) || localStorage.getItem('fossmodernicus_theme');
+    } catch (e) {}
     if (stored) return stored;
     const current = document.documentElement.getAttribute('data-theme');
-    if (current) return current;
+    if (current && current !== 'auto') return current;
     return (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
   }
 
-  function setTheme(mode) {
+  function setTheme(mode, persist) {
     document.documentElement.setAttribute('data-theme', mode);
-    localStorage.setItem(THEME_KEY, mode);
-    localStorage.setItem('fossmodernicus_theme', mode);
+    // Only remember an explicit choice, so the admin default keeps applying otherwise
+    if (persist) {
+      try {
+        localStorage.setItem(THEME_KEY, mode);
+        localStorage.setItem('fossmodernicus_theme', mode);
+      } catch (e) {}
+    }
     const icon = document.querySelector('.theme-toggle-icon');
     if (icon) {
       icon.innerHTML = mode === 'dark' 
@@ -150,6 +160,11 @@
   setTheme(initialTheme);
 
   document.addEventListener('DOMContentLoaded', function () {
+    // Tabler 1.x only exposes Bootstrap as a namespace; page scripts expect the global
+    if (typeof window.bootstrap === 'undefined' && window.tabler) {
+      window.bootstrap = window.tabler.bootstrap || window.tabler;
+    }
+
     // 2. Initialize FOSSBilling API Form and Link Listeners
     const api = typeof API !== 'undefined' ? API : (window.FOSSBilling ? window.FOSSBilling.api : null);
     if (api) {
@@ -169,7 +184,7 @@
       toggleBtn.addEventListener('click', function () {
         const cur = document.documentElement.getAttribute('data-theme') || 'light';
         const next = cur === 'dark' ? 'light' : 'dark';
-        setTheme(next);
+        setTheme(next, true);
       });
     }
 
@@ -226,6 +241,12 @@
         }, 400);
       }, 6000);
     });
+
+    // Open the tab referenced in the URL hash (e.g. paginated paid invoices)
+    if (/^#[\w-]+$/.test(window.location.hash)) {
+      const hashTab = document.querySelector('[data-bs-toggle][data-bs-target="' + window.location.hash + '"][role="tab"]');
+      if (hashTab) hashTab.click();
+    }
 
     // 7. Initialize Bootstrap / Tabler tooltips
     if (typeof bootstrap !== 'undefined' && typeof bootstrap.Tooltip === 'function') {

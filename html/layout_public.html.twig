@@ -1,3 +1,4 @@
+{% set company = company|default(guest.system_company) %}
 <!DOCTYPE html>
 <html lang="{{ active_locale|default('en') }}" data-palette="{{ settings.color_scheme|default('corporate') }}" data-theme="{{ settings.default_theme_mode|default('light') }}">
 <head>
@@ -14,7 +15,8 @@
         (function() {
             try {
                 var stored = localStorage.getItem('fossmodernicus_theme_mode') || localStorage.getItem('fossmodernicus_theme');
-                var m = stored || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+                var fallback = document.documentElement.getAttribute('data-theme');
+                var m = stored || (fallback !== 'auto' ? fallback : null) || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
                 document.documentElement.setAttribute('data-theme', m);
             } catch(e) {}
         })();
@@ -48,10 +50,10 @@
 
     {{ render_widgets('client.theme.head.start') }}
 
-    <link rel="stylesheet" href="{{ 'css/tabler.min.css'|asset_url }}?v=1.0.3">
-    <link rel="stylesheet" href="{{ 'css/theme.css'|asset_url }}?v=1.0.3">
+    <link rel="stylesheet" href="{{ 'css/tabler.min.css'|asset_url }}?v=1.0.4">
+    <link rel="stylesheet" href="{{ 'css/theme.css'|asset_url }}?v=1.0.4">
 
-    <script src="{{ 'js/tabler.min.js'|asset_url }}?v=1.0.3" defer></script>
+    <script src="{{ 'js/tabler.min.js'|asset_url }}?v=1.0.4" defer></script>
     {{ 'js/fossbilling.js'|public_asset_url|script_tag }}
     {{ 'js/api.js'|public_asset_url|script_tag }}
 
@@ -65,6 +67,7 @@
 <body class="{% block body_class %}{% endblock %}">
 <a href="#main-content" class="visually-hidden-focusable btn btn-primary position-absolute top-0 start-0 m-2" style="z-index: 9999;">{{ 'Skip to main content'|trans }}</a>
 {{ render_widgets('client.theme.body.start') }}
+<div class="d-none" aria-hidden="true">{{ svg_sprite() }}</div>
 
 {% block body %}
 <main class="theme-auth-layout" id="main-content">
@@ -101,7 +104,7 @@
     <div class="spinner-border" style="color: var(--primary);"></div>
 </div>
 
-<script src="{{ 'js/theme.js'|asset_url }}?v=1.0.3"></script>
+<script src="{{ 'js/theme.js'|asset_url }}?v=1.0.4"></script>
 
 {% if settings.custom_css|default('') %}
     <style>{{ settings.custom_css|raw }}</style>

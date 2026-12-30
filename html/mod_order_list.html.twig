@@ -82,7 +82,7 @@
 
                 {% if orders.pages > 1 %}
                     <div class="card-footer bg-transparent border-top p-3">
-                        {{ include('partial_pagination.html.twig', { 'list': orders, 'url': 'order' }) }}
+                        {{ include('partial_pagination.html.twig', { 'list': orders, 'url': 'order/service' }) }}
                     </div>
                 {% endif %}
             {% else %}

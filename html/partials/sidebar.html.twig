@@ -39,7 +39,7 @@
                 </span>
                 <span>{{ 'Invoices'|trans }}</span>
                 {% if client %}
-                    {% set unpaid_count = client.invoice_get_list({ 'status': 'unpaid' }).total|default(0) %}
+                    {% set unpaid_count = client.invoice_get_list({ 'status': 'unpaid', 'per_page': 1, 'page': 1 }).total|default(0) %}
                     {% if unpaid_count > 0 %}
                         <span class="theme-nav-badge">{{ unpaid_count }}</span>
                     {% endif %}
@@ -54,7 +54,7 @@
                 </span>
                 <span>{{ 'Support Tickets'|trans }}</span>
                 {% if client %}
-                    {% set open_tickets = client.support_ticket_get_list({ 'status': 'open' }).total|default(0) %}
+                    {% set open_tickets = client.support_ticket_get_list({ 'status': 'open', 'per_page': 1, 'page': 1 }).total|default(0) %}
                     {% if open_tickets > 0 %}
                         <span class="theme-nav-badge">{{ open_tickets }}</span>
                     {% endif %}

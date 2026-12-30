@@ -28,7 +28,7 @@
                 <h1 class="h3 fw-bold mb-0">{{ order.title }}</h1>
                 {{ mf.status_badge(order.status, 'order') }}
             </div>
-            <p class="text-muted small mb-0">{{ 'Order #%s &bull; Activated %s'|trans|format(order.id, order.activated_at ? order.activated_at|format_date : order.created_at|format_date) }}</p>
+            <p class="text-muted small mb-0">{{ 'Order #%s • Activated %s'|trans|format(order.id, order.activated_at ? order.activated_at|format_date : order.created_at|format_date) }}</p>
         </div>
         <div class="d-flex flex-wrap gap-2">
             {% if order.period and order.status != 'failed_renew' %}
@@ -192,16 +192,16 @@
                             {{ 'Cancellation will stop renewals and mark this service for decommission. Please specify your reason.'|trans }}
                         </div>
                         <div class="mb-3">
-                            <label class="form-label fw-semibold">{{ 'Department'|trans }}</label>
-                            {{ mf.selectbox('support_helpdesk_id', client.support_helpdesk_get_pairs, request.support_helpdesk_id, 1) }}
+                            <label class="form-label fw-semibold" for="cancel-request-form-support-helpdesk-id">{{ 'Department'|trans }}</label>
+                            {{ mf.selectbox('support_helpdesk_id', client.support_helpdesk_get_pairs, request.support_helpdesk_id, 1, null, 'cancel-request-form-support-helpdesk-id') }}
                         </div>
                         <div class="mb-3">
-                            <label class="form-label fw-semibold">{{ 'Subject'|trans }}</label>
-                            <input class="form-control" type="text" name="subject" value="{{ 'Cancel Service'|trans }}: {{ order.title }}" required>
+                            <label class="form-label fw-semibold" for="cancel-request-form-subject">{{ 'Subject'|trans }}</label>
+                            <input class="form-control" type="text" name="subject" id="cancel-request-form-subject" value="{{ 'Cancel Service'|trans }}: {{ order.title }}" required>
                         </div>
                         <div class="mb-3">
-                            <label class="form-label fw-semibold">{{ 'Reason for Cancellation'|trans }}</label>
-                            <textarea name="content" rows="4" class="form-control" required placeholder="{{ 'Help us understand why you are canceling...'|trans }}"></textarea>
+                            <label class="form-label fw-semibold" for="cancel-request-form-content">{{ 'Reason for Cancellation'|trans }}</label>
+                            <textarea name="content" id="cancel-request-form-content" rows="4" class="form-control" required placeholder="{{ 'Help us understand why you are canceling...'|trans }}"></textarea>
                         </div>
                     </div>
                     <div class="modal-footer bg-surface">
@@ -229,16 +229,16 @@
                     <input type="hidden" name="rel_task" value="upgrade">
                     <div class="modal-body p-4">
                         <div class="mb-3">
-                            <label class="form-label fw-semibold">{{ 'Department'|trans }}</label>
-                            {{ mf.selectbox('support_helpdesk_id', client.support_helpdesk_get_pairs, request.support_helpdesk_id, 1) }}
+                            <label class="form-label fw-semibold" for="upgrade-request-form-support-helpdesk-id">{{ 'Department'|trans }}</label>
+                            {{ mf.selectbox('support_helpdesk_id', client.support_helpdesk_get_pairs, request.support_helpdesk_id, 1, null, 'upgrade-request-form-support-helpdesk-id') }}
                         </div>
                         <div class="mb-3">
                             <label class="form-label fw-semibold">{{ 'Select New Plan'|trans }}</label>
                             {{ mf.selectbox('rel_new_value', upgradables, '', 1) }}
                         </div>
                         <div class="mb-3">
-                            <label class="form-label fw-semibold">{{ 'Notes / Details'|trans }}</label>
-                            <textarea name="content" rows="4" class="form-control" required>{{ 'I would like to upgrade my plan for service #' ~ order.id }}</textarea>
+                            <label class="form-label fw-semibold" for="upgrade-request-form-content">{{ 'Notes / Details'|trans }}</label>
+                            <textarea name="content" id="upgrade-request-form-content" rows="4" class="form-control" required>{{ 'I would like to upgrade my plan for service #' ~ order.id }}</textarea>
                         </div>
                     </div>
                     <div class="modal-footer bg-surface">
@@ -265,18 +265,18 @@
                     <input type="hidden" name="rel_id" value="{{ order.id }}">
                     <div class="modal-body p-4">
                         <div class="mb-3">
-                            <label class="form-label fw-semibold">{{ 'Department'|trans }}</label>
-                            {{ mf.selectbox('support_helpdesk_id', client.support_helpdesk_get_pairs, request.support_helpdesk_id|default(''), 1) }}
+                            <label class="form-label fw-semibold" for="open-ticket-form-support-helpdesk-id">{{ 'Department'|trans }}</label>
+                            {{ mf.selectbox('support_helpdesk_id', client.support_helpdesk_get_pairs, request.support_helpdesk_id|default(''), 1, null, 'open-ticket-form-support-helpdesk-id') }}
                         </div>
                         <div class="mb-3">
-                            <label class="form-label fw-semibold">{{ 'Subject'|trans }}</label>
-                            <input class="form-control" type="text" name="subject" value="{{ 'Question regarding service #' ~ order.id ~ ': ' ~ order.title }}" required>
+                            <label class="form-label fw-semibold" for="open-ticket-form-subject">{{ 'Subject'|trans }}</label>
+                            <input class="form-control" type="text" name="subject" id="open-ticket-form-subject" value="{{ 'Question regarding service #' ~ order.id ~ ': ' ~ order.title }}" required>
                         </div>
                         <div class="mb-3">
-                            <label class="form-label fw-semibold">{{ 'Message'|trans }}</label>
-                            <textarea class="editor-textarea form-control" name="content" rows="5" required placeholder="{{ 'Describe your request or issue...'|trans }}"></textarea>
+                            <label class="form-label fw-semibold" for="open-ticket-form-content">{{ 'Message'|trans }}</label>
+                            <textarea class="editor-textarea form-control" name="content" id="open-ticket-form-content" rows="5" required placeholder="{{ 'Describe your request or issue...'|trans }}"></textarea>
                         </div>
-                        {{ mf.recaptcha }}
+                        {{ mf.recaptcha() }}
                     </div>
                     <div class="modal-footer bg-surface">
                         <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">{{ 'Cancel'|trans }}</button>

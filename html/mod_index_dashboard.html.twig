@@ -38,7 +38,7 @@
 
         <!-- Metric Stat Cards -->
         {% if settings.show_metric_cards != '0' %}
-        <div class="row g-3 mb-4" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem;">
+        <div class="mb-4" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem;">
             <!-- Active Services -->
             <div class="theme-stat-card">
                 <div class="theme-stat-icon primary">
@@ -238,8 +238,8 @@
                                             {{ ticket.updated_at|timeago }} {{ 'ago'|trans }}
                                         </td>
                                         <td>
-                                            <span class="theme-badge theme-badge-{{ ticket.status == 'open' ? 'info' : (ticket.status == 'waiting_client' ? 'warning' : 'secondary') }}">
-                                                {{ ticket.status|replace({'_': ' '})|capitalize }}
+                                            <span class="theme-badge theme-badge-{{ ticket.status == 'open' ? 'info' : (ticket.status == 'on_hold' ? 'warning' : 'secondary') }}">
+                                                {{ ticket.status|replace({'_': ' '})|capitalize|trans }}
                                             </span>
                                         </td>
                                         <td class="text-end">

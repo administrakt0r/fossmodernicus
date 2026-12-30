@@ -57,7 +57,7 @@
                                         <div class="d-flex justify-content-between align-items-start mb-2">
                                             <div>
                                                 <input type="radio" name="period" id="period-{{ code }}" value="{{ code }}" class="form-check-input me-2 period-radio"
-                                                       data-price="{{ (prices.price * cart_currency.conversion_rate)|format_currency(cart_currency.code|default(default_currency|default('USD'))) }}"
+                                                       data-price="{{ ((prices.price + prices.setup) * cart_currency.conversion_rate)|format_currency(cart_currency.code|default(default_currency|default('USD'))) }}"
                                                        data-title="{{ periods[code]|default(code) }}"
                                                        {% if is_selected %}checked="checked"{% endif %}>
                                                 <strong class="text-main">{{ periods[code]|default(code) }}</strong>
@@ -68,7 +68,7 @@
                                         </div>
                                         <div class="mt-2">
                                             <span class="fs-4 fw-bold text-main">{{ (prices.price * cart_currency.conversion_rate)|format_currency(cart_currency.code|default(default_currency|default('USD'))) }}</span>
-                                            {% if prices.setup != '0.00' %}
+                                            {% if prices.setup > 0 %}
                                                 <div class="text-muted small mt-1">+ {{ (prices.setup * cart_currency.conversion_rate)|format_currency(cart_currency.code|default(default_currency|default('USD'))) }} {{ 'Setup Fee'|trans }}</div>
                                             {% endif %}
                                         </div>
@@ -104,7 +104,7 @@
                             <p class="text-muted small mb-0">{{ 'How many instances of this plan would you like to order?'|trans }}</p>
                         </div>
                         <div style="width: 120px;">
-                            <input type="number" name="quantity" id="order-quantity" value="1" min="1" {% if product.stock_control|default(false) %}max="{{ product.quantity_in_stock|default(1) }}"{% endif %} class="form-control text-center">
+                            <input type="number" name="quantity" id="order-quantity" aria-label="{{ 'Quantity'|trans }}" value="1" min="1" {% if product.stock_control|default(false) %}max="{{ product.quantity_in_stock|default(1) }}"{% endif %} class="form-control text-center">
                         </div>
                     </div>
                 </div>
@@ -160,7 +160,7 @@
                                             </select>
                                         {% elseif addon.pricing.type|default('') is same as('once') %}
                                             <span class="badge bg-primary-lt">
-                                                {{ ((addon.pricing.once.price|default(0)) * cart_currency.conversion_rate)|format_currency(cart_currency.code|default(default_currency|default('USD'))) }}
+                                                {{ ((addon.pricing.once.price|default(0) + addon.pricing.once.setup|default(0)) * cart_currency.conversion_rate)|format_currency(cart_currency.code|default(default_currency|default('USD'))) }}
                                             </span>
                                         {% endif %}
 
@@ -199,19 +199,16 @@
                 </div>
 
                 <div class="d-flex justify-content-between align-items-center py-2 border-top border-bottom border-subtle my-3">
-                    <span class="text-muted small">{{ 'Subtotal Due'|trans }}</span>
+                    <span class="text-muted small">{{ product.allow_quantity_select|default(false) ? 'Price per unit (incl. setup)'|trans : 'Subtotal Due'|trans }}</span>
                     <span class="fs-4 fw-bold text-main" id="summary-price-display">
                         {% if product.pricing.type|default('') == 'recurrent' %}
-                            {% for code, prices in product.pricing.recurrent|default({}) %}
-                                {% if loop.first %}
-                                    {{ (prices.price * cart_currency.conversion_rate)|format_currency(cart_currency.code|default(default_currency|default('USD'))) }}
-                                {% endif %}
-                            {% endfor %}
+                            {% set summary_pricing = product.pricing.recurrent[default_period]|default({}) %}
                         {% elseif product.pricing.type|default('') == 'once' %}
-                            {{ ((product.pricing.once.price|default(0)) * cart_currency.conversion_rate)|format_currency(cart_currency.code|default(default_currency|default('USD'))) }}
+                            {% set summary_pricing = product.pricing.once|default({}) %}
                         {% else %}
-                            {{ 0|format_currency(cart_currency.code|default(default_currency|default('USD'))) }}
+                            {% set summary_pricing = {} %}
                         {% endif %}
+                        {{ ((summary_pricing.price|default(0) + summary_pricing.setup|default(0)) * cart_currency.conversion_rate)|format_currency(cart_currency.code|default(default_currency|default('USD'))) }}
                     </span>
                 </div>
 

@@ -34,12 +34,7 @@
         <input type="email" class="theme-input" id="reg_email" name="email" value="{{ request.email }}" placeholder="you@domain.com" required>
     </div>
 
-    {% if 'company' in r %}
-        <div class="theme-form-group">
-            <label class="theme-form-label" for="reg_company">{{ 'Company Name'|trans }} *</label>
-            <input type="text" class="theme-input" id="reg_company" name="company" value="{{ request.company }}" required>
-        </div>
-    {% endif %}
+    {{ include('partials/signup_required_fields.html.twig', { prefix: 'reg' }) }}
 
     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
         <div class="theme-form-group">
@@ -60,7 +55,7 @@
         </div>
     {% endif %}
 
-    {{ mf.recaptcha }}
+    {{ mf.recaptcha() }}
 
     <div class="mt-4">
         <button type="submit" class="theme-btn theme-btn-primary w-100" style="padding: 0.65rem 1rem; font-size: 0.9375rem; width: 100%;">

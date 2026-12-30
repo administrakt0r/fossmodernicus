@@ -170,7 +170,7 @@
                     <div class="input-group mb-3">
                         <span class="input-group-text bg-subtle text-muted">www.</span>
                         <input type="text" name="domain[owndomain_sld]" id="hosting-own-sld" class="form-control" value="{{ request.owndomain_sld }}" placeholder="{{ 'mycompany'|trans }}" required>
-                        <input type="text" name="domain[owndomain_tld]" id="hosting-own-tld" class="form-control" style="max-width: 130px; font-weight: 600;" value="{{ request.owndomain_tld|default('.com') }}" placeholder=".com" required>
+                        <input aria-label="{{ 'Domain extension'|trans }}" type="text" name="domain[owndomain_tld]" id="hosting-own-tld" class="form-control" style="max-width: 130px; font-weight: 600;" value="{{ request.owndomain_tld|default('.com') }}" placeholder=".com" required>
                     </div>
 
                     <div class="domain-helper-box">
@@ -179,12 +179,8 @@
                             <div>
                                 <strong class="d-block text-main mb-1">{{ 'How to point your domain to this hosting account'|trans }}:</strong>
                                 <p class="mb-2">
-                                    {{ 'Keep your domain registered at your current provider. Once this order is complete, simply update your domain nameservers at your current registrar to our primary DNS:'|trans }}
+                                    {{ 'Keep your domain registered at your current provider. Once this order is complete, update the nameservers at your current registrar to the ones shown on your service page.'|trans }}
                                 </p>
-                                <div class="d-flex flex-wrap gap-2">
-                                    <span class="badge bg-surface border text-main font-monospace px-2 py-1">ns1.{{ company.signature|lower|replace({' ': ''})|default('cloudhost') }}.com</span>
-                                    <span class="badge bg-surface border text-main font-monospace px-2 py-1">ns2.{{ company.signature|lower|replace({' ': ''})|default('cloudhost') }}.com</span>
-                                </div>
                             </div>
                         </div>
                     </div>

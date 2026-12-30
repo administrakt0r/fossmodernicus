@@ -190,6 +190,10 @@
                                         <input type="password" name="password_confirm" id="order-reg-confirm" class="form-control" required autocomplete="new-password">
                                     </div>
 
+                                    <div class="col-12">
+                                        {{ include('partials/signup_required_fields.html.twig', { prefix: 'order-reg' }) }}
+                                    </div>
+
                                     {% set honeypot = antispam_honeypot() %}
                                     {% if honeypot.enabled|default(false) %}
                                         <div style="position: absolute; left: -9999px;" aria-hidden="true">
@@ -199,7 +203,7 @@
                                     {% endif %}
 
                                     <div class="col-12">
-                                        {{ mf.recaptcha }}
+                                        {{ mf.recaptcha() }}
                                     </div>
 
                                     <div class="col-12 text-end">

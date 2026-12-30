@@ -130,7 +130,7 @@
                             <label class="form-label fw-semibold" for="message">{{ 'Description / Message'|trans }}</label>
                             <textarea name="content" class="editor-textarea form-control" id="message" rows="6" required placeholder="{{ 'Provide as much detail as possible to help us resolve your issue quickly...'|trans }}">{{ request.content|default('')|e }}</textarea>
                         </div>
-                        {{ mf.recaptcha }}
+                        {{ mf.recaptcha() }}
                     </div>
                     <div class="modal-footer bg-surface">
                         <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">{{ 'Cancel'|trans }}</button>
