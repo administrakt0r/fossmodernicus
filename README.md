@@ -121,13 +121,18 @@ Tested on FOSSBilling 0.8.9.
    ```bash
    unzip fossmodernicus-v1.1.0.zip -d /path/to/fossbilling/themes/fossmodernicus
    ```
-3. In the admin panel, go to **System &rarr; Themes**, find **FossModernicus** and click **Set as Default**.
+3. Let your web server write to the theme, otherwise settings can't be saved (replace `www-data` with your web server user):
+   ```bash
+   chown -R www-data:www-data /path/to/fossbilling/themes/fossmodernicus
+   ```
+4. In the admin panel, go to **System &rarr; Themes**, find **FossModernicus** and click **Set as Default**.
 
 ### Option 2: Git
 
 ```bash
 cd /path/to/fossbilling/themes
 git clone https://github.com/administrakt0r/fossmodernicus.git fossmodernicus
+chown -R www-data:www-data fossmodernicus
 ```
 
 ### Upgrading from 1.0.x
