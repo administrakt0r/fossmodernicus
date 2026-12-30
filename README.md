@@ -142,10 +142,12 @@ Delete the old `html` folder inside the theme before you unzip the new version. 
 ```bash
 cd /path/to/fossbilling/themes/fossmodernicus
 rm -r html
-unzip -o fossmodernicus-v1.1.0.zip -d .
+unzip -o fossmodernicus-v1.1.0.zip -x config/settings_data.json -d .
 ```
 
-If you installed with Git, `git pull` handles this for you. If something still looks old, clear the FOSSBilling cache.
+The `-x` part keeps your saved theme settings.
+
+If you installed with Git, use `git pull`. Back up `config/settings_data.json` first if you changed any theme settings, because Git may ask you to resolve it. If something still looks old, clear the FOSSBilling cache.
 
 ---
 

@@ -4,7 +4,7 @@
 
 The theme now uses FOSSBilling's own pages instead of its own copies, so pages stay current when you update FOSSBilling.
 
-**Upgrading from 1.0.x:** delete the theme's old `html` folder before you unzip this version.
+**Upgrading from 1.0.x:** delete the theme's old `html` folder before you unzip this version. Follow the README steps to keep your settings.
 
 ### Changed
 - All client pages come from FOSSBilling. The theme handles the layout, colors, dark mode and menus.
