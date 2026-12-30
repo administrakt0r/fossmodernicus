@@ -140,6 +140,7 @@
 
   function setTheme(mode, persist) {
     document.documentElement.setAttribute('data-theme', mode);
+    document.documentElement.setAttribute('data-bs-theme', mode);
     // Only remember an explicit choice, so the admin default keeps applying otherwise
     if (persist) {
       try {
@@ -247,6 +248,33 @@
       const hashTab = document.querySelector('[data-bs-toggle][data-bs-target="' + window.location.hash + '"][role="tab"]');
       if (hashTab) hashTab.click();
     }
+
+    // Native phone fields keep the country code in a hidden input; make it editable
+    document.querySelectorAll('.js-phone-input').forEach(function (phone) {
+      const code = phone.parentElement.querySelector('input[type="hidden"][name*="phone_cc"]');
+      if (!code) return;
+      const row = document.createElement('div');
+      row.className = 'd-flex gap-2';
+      phone.before(row);
+      code.type = 'text';
+      code.inputMode = 'numeric';
+      code.className = phone.className.replace('js-phone-input', '');
+      code.style.maxWidth = '90px';
+      code.placeholder = '+';
+      code.required = phone.required;
+      code.setAttribute('aria-label', 'Country code');
+      code.addEventListener('change', function () { code.value = code.value.replace(/\D/g, ''); });
+      row.append(code, phone);
+    });
+
+    // Name native form fields that have no associated label
+    document.querySelectorAll('main input:not([type=hidden]), main select, main textarea').forEach(function (field) {
+      if ((field.labels && field.labels.length) || field.hasAttribute('aria-label') || field.hasAttribute('aria-labelledby')) return;
+      const group = field.closest('.control-group, .mb-3, .form-group');
+      const label = group && group.querySelector('label');
+      const name = (label && label.textContent.trim().replace(/:$/, '')) || field.title || field.name;
+      if (name) field.setAttribute('aria-label', name);
+    });
 
     // 7. Initialize Bootstrap / Tabler tooltips
     if (typeof bootstrap !== 'undefined' && typeof bootstrap.Tooltip === 'function') {

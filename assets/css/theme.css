@@ -2245,3 +2245,12 @@ a:hover {
   .theme-table th { letter-spacing: 0; font-size: 0.6875rem; }
   .theme-table .theme-btn-sm { padding-left: 0.5rem; padding-right: 0.5rem; }
 }
+
+/* Native FOSSBilling page templates */
+.theme-page-container .alert:has(> h2) { display: block; }
+.theme-page-container .alert > h2 { font-size: 1.35rem; margin-bottom: 0.35rem; }
+.theme-page-container .card-header h5,
+.theme-page-container .card-header h6,
+.page-login .card h5 { font-size: 1rem; }
+.accordion-button .badge.bg-info,
+.accordion-button .badge.text-bg-info { background-color: var(--color-info-bg) !important; color: var(--color-info) !important; }

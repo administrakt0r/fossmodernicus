@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.0
+
+- **Native Pages**: All client pages now use the templates shipped with FOSSBilling, so they update together with FOSSBilling. The theme only provides the layout, navigation, styling and scripts.
+- **Settings**: Welcome and frontpage texts appear in the native dashboard banner. Options for the removed custom page sections (feature boxes, product showcase, metric cards) are gone.
+
 ## 1.0.4
 
 - **Fixed Hosting Order Page Crash**: Hosting products that allow an existing domain no longer return a 500 error. The invented `ns1/ns2` nameserver hints were removed.

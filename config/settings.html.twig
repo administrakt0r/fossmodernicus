@@ -124,45 +124,7 @@
             <div class="form-text">{{ 'Descriptive paragraph displayed under the hero headline.'|trans }}</div>
         </div>
 
-        <div class="col-12 col-md-6">
-            <label for="front_products_title" class="form-label fw-bold">{{ 'Featured Products Section Title'|trans }}</label>
-            <input type="text" name="front_products_title" id="front_products_title" class="form-control" value="{{ settings.front_products_title|default('Featured Products & Services'|trans) }}">
-        </div>
 
-        <div class="col-12 col-md-6">
-            <label for="front_products_subtitle" class="form-label fw-bold">{{ 'Featured Products Subheading'|trans }}</label>
-            <input type="text" name="front_products_subtitle" id="front_products_subtitle" class="form-control" value="{{ settings.front_products_subtitle|default('Browse our available products and solutions.'|trans) }}">
-        </div>
-    </div>
-</section>
-
-<section class="mb-4">
-    <h4 class="card-title mb-3">{{ 'Frontpage Feature Boxes (Optional)'|trans }}</h4>
-    <p class="text-secondary mb-3">{{ 'Optionally display up to 4 custom feature boxes or service guarantees on the guest frontpage. Disabled by default.'|trans }}</p>
-    <div class="row g-3">
-        <div class="col-12">
-            <label class="form-check form-switch mb-0">
-                <input class="form-check-input" type="checkbox" name="show_front_features" value="1" {% if settings.show_front_features == '1' %}checked{% endif %}>
-                <span class="form-check-label fw-bold">{{ 'Enable Feature Boxes Section'|trans }}</span>
-            </label>
-            <div class="form-text">{{ 'When unchecked, no feature boxes are rendered on the frontpage.'|trans }}</div>
-        </div>
-
-        {% for i in [1, 2, 3, 4] %}
-            <div class="col-12 col-md-6">
-                <div class="card p-3 bg-light border">
-                    <h5 class="fw-bold mb-2">{{ 'Feature Box'|trans }} #{{ i }}</h5>
-                    <div class="mb-2">
-                        <label class="form-label form-label-sm fw-medium">{{ 'Title'|trans }}</label>
-                        <input class="form-control form-control-sm" type="text" name="front_feature_{{ i }}_title" value="{{ attribute(settings, 'front_feature_' ~ i ~ '_title')|default('') }}" placeholder="{{ 'e.g. Reliable Infrastructure'|trans }}">
-                    </div>
-                    <div>
-                        <label class="form-label form-label-sm fw-medium">{{ 'Description'|trans }}</label>
-                        <textarea class="form-control form-control-sm" name="front_feature_{{ i }}_desc" rows="2" placeholder="{{ 'Brief description of this feature or guarantee...'|trans }}">{{ attribute(settings, 'front_feature_' ~ i ~ '_desc')|default('') }}</textarea>
-                    </div>
-                </div>
-            </div>
-        {% endfor %}
     </div>
 </section>
 
@@ -174,19 +136,6 @@
             <input type="text" name="welcome_title" id="welcome_title" class="form-control" value="{{ settings.welcome_title|default('Welcome back') }}">
         </div>
 
-        <div class="col-12 col-md-6">
-            <label class="form-label fw-bold d-block">{{ 'Show Metric Summary Cards'|trans }}</label>
-            <div class="d-flex gap-3 mt-2">
-                <label class="form-check">
-                    <input class="form-check-input" type="radio" name="show_metric_cards" value="1" id="metrics_yes" {% if settings.show_metric_cards == '1' or settings.show_metric_cards is not defined %}checked{% endif %}>
-                    <span class="form-check-label">{{ 'Show (Services, Invoices, Tickets, Balance)'|trans }}</span>
-                </label>
-                <label class="form-check">
-                    <input class="form-check-input" type="radio" name="show_metric_cards" value="0" id="metrics_no" {% if settings.show_metric_cards == '0' %}checked{% endif %}>
-                    <span class="form-check-label">{{ 'Hide'|trans }}</span>
-                </label>
-            </div>
-        </div>
 
         <div class="col-12">
             <label for="welcome_subtitle" class="form-label fw-bold">{{ 'Dashboard Welcome Subtitle'|trans }}</label>
