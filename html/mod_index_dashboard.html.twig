@@ -131,7 +131,7 @@
                                                 </td>
                                                 <td>
                                                     <span class="theme-badge theme-badge-{{ order.status == 'active' ? 'success' : (order.status == 'pending_setup' ? 'warning' : 'info') }}">
-                                                        {{ order.status|capitalize }}
+                                                        {{ order.status|replace({'_': ' '})|capitalize|trans }}
                                                     </span>
                                                 </td>
                                             </tr>
@@ -182,7 +182,7 @@
                                                 </td>
                                                 <td>
                                                     <span class="theme-badge theme-badge-{{ invoice.status == 'paid' ? 'success' : (invoice.status == 'unpaid' ? 'warning' : 'secondary') }}">
-                                                        {{ invoice.status|capitalize }}
+                                                        {{ invoice.status|replace({'_': ' '})|capitalize|trans }}
                                                     </span>
                                                 </td>
                                                 <td class="text-end">

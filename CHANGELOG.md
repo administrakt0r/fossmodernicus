@@ -11,6 +11,8 @@
 - **Theme Mode**: The administrator's default light/dark mode is respected until a visitor picks one.
 - **Polish**: Dark mode editor and domain tabs, icons in core module pages, ticket status pills, mobile dashboard alignment, form labels and the company name in titles and footer.
 - **Faster Client Pages**: Sidebar badges read the list total instead of loading every unpaid invoice on each page.
+- **Accessible Forms**: Added wallet and hosting management templates with labelled fields.
+- **Mobile Tables**: Action buttons stay visible on narrow phones.
 - **Twig 4 Readiness**: Macro calls use parentheses.
 
 ## 1.0.3

@@ -2233,3 +2233,15 @@ a:hover {
   --ck-color-input-text: var(--text-main);
   --ck-color-engine-placeholder-text: var(--text-subtle);
 }
+
+/* Keep dashboard table actions fully visible on narrow phones */
+.theme-table .theme-btn { white-space: nowrap; }
+@media (max-width: 576px) {
+  .theme-table th,
+  .theme-table td { padding-left: 0.375rem; padding-right: 0.375rem; }
+  .theme-table td { overflow-wrap: anywhere; }
+  .theme-table th:first-child,
+  .theme-table td:first-child { padding-left: 0.75rem; }
+  .theme-table th { letter-spacing: 0; font-size: 0.6875rem; }
+  .theme-table .theme-btn-sm { padding-left: 0.5rem; padding-right: 0.5rem; }
+}
